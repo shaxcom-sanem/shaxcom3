@@ -20,7 +20,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FloatingActionButton
@@ -110,7 +112,7 @@ fun PersonCard(person: Personmodel, navController: NavController) {
                 person.image,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.width(50.dp).height(50.dp).shadow(20.dp).clip(CircleShape)
+                modifier = Modifier.width(55.dp).height(55.dp).shadow(25.dp).clip(CircleShape)
             )
             Spacer(modifier = Modifier.padding(10.dp))
             Text(person.name, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
@@ -129,10 +131,10 @@ fun SecondPage(navController: NavController, name: String) {
     }, topBar = {
         TopAppBar(title = { Text(name) }, navigationIcon = {
             IconButton(onClick = { navController.popBackStack() }) {
-                Icon(Icons.Default.ArrowBack, contentDescription = null)
+                Icon(Icons.Default.Close, contentDescription = null)
             }
         }, actions = {
-            Icon(Icons.Default.Search, contentDescription = null)
+            Icon(Icons.Default.Share, contentDescription = null)
         })
     }) { innerPadding ->
         Column(
